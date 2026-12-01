@@ -1,6 +1,6 @@
 import cv2
 import numpy as np
-from mask_utils import crop_black_padding, segment_bird_mask
+from .mask_utils import crop_black_padding, segment_bird_mask
 
 
 # LUT Uniform LBP: 58 mẫu uniform + 1 bin non-uniform

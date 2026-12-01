@@ -1,7 +1,7 @@
 import cv2
 import numpy as np
 import math
-from mask_utils import crop_black_padding, segment_bird_mask
+from .mask_utils import crop_black_padding, segment_bird_mask
 
 
 def _offset(distance, angle_deg):

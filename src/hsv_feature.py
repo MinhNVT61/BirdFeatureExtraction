@@ -1,7 +1,7 @@
 
 import cv2
 import numpy as np
-from mask_utils import crop_black_padding, segment_bird_mask
+from .mask_utils import crop_black_padding, segment_bird_mask
 
 
 def extract_hsv_feature(image, mask=None):
