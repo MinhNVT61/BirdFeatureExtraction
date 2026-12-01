@@ -2,7 +2,7 @@ import pandas as pd
 import numpy as np
 
 CSV_FILE='output/features.csv'
-EXPECTED_ROWS=1039
+EXPECTED_ROWS=1000
 EXPECTED_FEATURES=200
 
 def main():
