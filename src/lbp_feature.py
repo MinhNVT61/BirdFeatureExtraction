@@ -1,9 +1,10 @@
+
 import cv2
 import numpy as np
 from .mask_utils import crop_black_padding, segment_bird_mask
 
 
-# LUT Uniform LBP: 58 mẫu uniform + 1 bin non-uniform
+# LUT Uniform LBP: 58 mau uniform + 1 bin non-uniform
 def create_uniform_lbp_lut():
     lut = np.full(256, 58, dtype=np.uint8)
     index = 0
@@ -59,11 +60,16 @@ def extract_lbp_feature(image, mask=None):
 
     uniform_lbp = LBP_LUT[lbp]
 
-    if mask is not None:
+    # Xu ly mask khong hop le, thong nhat voi Tru
+    if mask is not None and mask.shape[:2] == gray.shape:
         valid_mask = mask[1:-1, 1:-1] > 0
-        values = uniform_lbp[valid_mask]
+
+        if np.any(valid_mask):
+            values = uniform_lbp[valid_mask]
+        else:
+            values = uniform_lbp.ravel()
     else:
-        values = uniform_lbp.flatten()
+        values = uniform_lbp.ravel()
 
     hist = np.bincount(values, minlength=59).astype(np.float32)
 
